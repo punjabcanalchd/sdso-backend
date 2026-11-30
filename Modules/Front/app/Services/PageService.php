@@ -26,20 +26,16 @@ class PageService
         int $languageId
     ): ?array {
 
-        $page = $this->pageRepository->findActivePageById($pageId);
-
-        if (!$page) {
-            return null;
-        }
-
-        $description = $this->pageRepository->findPageDescription(
+        $page = $this->pageRepository->findPageWithDescriptions(
             $pageId,
             $languageId
         );
 
-        if (!$description) {
+        if (!$page || $page->pageDescription->isEmpty()) {
             return null;
         }
+
+        $description = $page->pageDescription->first();
 
         return [
             'page_id'          => $page->page_id,
@@ -72,4 +68,8 @@ class PageService
             $languageId
         );
     }
+
+
+   
+
 }
