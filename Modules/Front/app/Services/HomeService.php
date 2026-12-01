@@ -31,15 +31,15 @@ class HomeService
         };
 
         return [
-           'settings'        => $this->settingService->getHomeSettings($languageId, $language),
+            'settings'        => $this->settingService->getHomeSettings($languageId, $language),
             'menus'           => $this->menuService->getActiveMenus($languageId),
-             'sliders'         => $this->sliderService->getHomeSliders(),
+            'sliders'         => $this->sliderService->getHomeSliders(),
             'announcements'   => $this->notificationService->getNotifications(10),
-             'noticeboardTabs' => $this->notificationService->getNoticeBoardTabs(),
-            // 'ticker'          => $this->notificationService->getTickerItems(10),
-             'footer'          => $this->footerService->getFooterData($languageId),            
+            'noticeboardTabs' => $this->notificationService->getNoticeBoardTabs(),
+            'ticker'          => $this->notificationService->getTickerItems(10),
+            'footer'          => $this->footerService->getFooterData($languageId),            
             'importantLinks' => $this->notificationService->getImportantLinkOnHomePage($languageId),
-            // 'aboutUs'        => $this->$pageService->getIndexTextPage($languageId),
+            'aboutUs'        => $this->pageService->getIndexTextPage($languageId),
             // 'ticker' => $this->notificationService->getTickerItems(10),
             // 'footer' => $this->footerService->getFooterData($languageId),
         ];

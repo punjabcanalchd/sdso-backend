@@ -42,7 +42,7 @@ class PageRepository
             ->where('page_id', $pageId)
             ->where('status', 1)
             ->with([
-                'pageDescription' => function ($query) use ($languageId) {
+                'descriptions' => function ($query) use ($languageId) {
                     $query->where('language_id', $languageId);
                 }
             ])

@@ -26,16 +26,20 @@ class PageService
         int $languageId
     ): ?array {
 
-        $page = $this->pageRepository->findPageWithDescriptions(
+        $page = $this->pageRepository->findActivePageById($pageId);
+
+        if (!$page) {
+            return null;
+        }
+
+        $description = $this->pageRepository->findPageDescription(
             $pageId,
             $languageId
         );
 
-        if (!$page || $page->pageDescription->isEmpty()) {
+        if (!$description) {
             return null;
         }
-
-        $description = $page->pageDescription->first();
 
         return [
             'page_id'          => $page->page_id,
@@ -53,7 +57,7 @@ class PageService
     /**
      * Get website index text page according to language.
      */
-    public function getIndexTextPage(int $languageId): ?array
+     public function getIndexTextPage(int $languageId): ?array
     {
         $pageId = $this->settingRepository->getValue(
             'website_index_text_page_id'
@@ -68,7 +72,6 @@ class PageService
             $languageId
         );
     }
-
 
    
 
