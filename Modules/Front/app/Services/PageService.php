@@ -21,10 +21,7 @@ class PageService
     /**
      * Get page details by page ID and language ID.
      */
-    public function getPageByIdAndLanguage(
-        int $pageId,
-        int $languageId
-    ): ?array {
+    public function getPageByIdAndLanguage(int $pageId,int $languageId): ?array {
 
         $page = $this->pageRepository->findActivePageById($pageId);
 
@@ -48,6 +45,7 @@ class PageService
         return [
             'page_id'          => $page->page_id,
             'public_id'        => $page->public_id,
+            'page_banner'      => $page->page_banner,
             'slug'             => $page->slug,
             'page_type'        => $page->page_type,
             'title'            => $description->title,

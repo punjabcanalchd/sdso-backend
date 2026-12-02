@@ -35,10 +35,10 @@ class StorePageRequest extends BaseRequest
                 'min:0',
             ],
 
-            'page_type' => [
-                'required',
-                'integer',
-            ],
+            // 'page_type' => [
+            //     'required',
+            //     'integer',
+            // ],
 
             'external_url' => [
                 'nullable',
