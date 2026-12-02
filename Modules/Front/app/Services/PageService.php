@@ -37,6 +37,10 @@ class PageService
             $languageId
         );
 
+        if (!$description && $languageId !== 1) {
+            $description = $this->pageRepository->findPageDescription($pageId, 1);
+        }
+
         if (!$description) {
             return null;
         }

@@ -130,18 +130,15 @@ class NotificationRepository
     }
 
 
-//  Important Link on home page sidebar
-    public function getSideBarCatdata($languageId)
+    /**
+     * Get active public categories configured to display as Important Links on the home page.
+     */
+    public function getSideBarCatdata(?int $languageId = null): Collection
     {
-        return CategoryTemplate::whereIn('template_id', [7, 8, 9, 10, 11])
-            ->where('status', 1)
+        return CategoryTemplate::with('descriptions')
+            ->where('status', true)
             ->where('display_on_home_page', true)
-            ->with([
-                'languageDescription' => function ($query) use ($languageId) {
-                    $query->where('language_id', $languageId);
-                }
-            ])
+            ->orderBy('template_id', 'asc')
             ->get();
-
-        }
+    }
 }

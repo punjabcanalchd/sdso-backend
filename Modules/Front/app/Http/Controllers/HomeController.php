@@ -17,7 +17,7 @@ class HomeController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Homepage data fetched successfully.',
-            'data' => $this->homeService->getHomeData($language),
+            'data' => $homeData,
         ], 200);
      }
    

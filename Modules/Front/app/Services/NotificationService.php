@@ -278,9 +278,96 @@ class NotificationService
         return $message;
     }
 
-    public function getImportantLinkOnHomePage($languageId)
+    /**
+     * Decode stored category description payload (JSON or plain string).
+     */
+    private function decodeCategoryPayload(?string $message, string $defaultName = ''): array
     {
-        $data = $this->notificationRepository->getSideBarCatdata($languageId);         
-        return $data;
+        if (empty($message)) {
+            return [
+                'name'         => $defaultName,
+                'external_url' => '',
+                'sort_order'   => null,
+                'access_type'  => null,
+            ];
+        }
+
+        $trimmed = trim($message);
+        if (str_starts_with($trimmed, '{')) {
+            $data = json_decode($trimmed, true);
+            if (is_array($data)) {
+                return [
+                    'name'         => !empty($data['n']) ? $data['n'] : (!empty($data['name']) ? $data['name'] : $defaultName),
+                    'external_url' => $data['u'] ?? $data['external_url'] ?? '',
+                    'sort_order'   => isset($data['s']) ? (int) $data['s'] : (isset($data['sort_order']) ? (int) $data['sort_order'] : null),
+                    'access_type'  => $data['a'] ?? $data['access_type'] ?? null,
+                ];
+            }
+        }
+
+        return [
+            'name'         => $message ?: $defaultName,
+            'external_url' => '',
+            'sort_order'   => null,
+            'access_type'  => null,
+        ];
+    }
+
+    /**
+     * Get formatted, localized Important Links for the home page sidebar.
+     */
+    public function getImportantLinkOnHomePage(int $languageId = 1)
+    {
+        $isPb = ($languageId === 2);
+        $categories = $this->notificationRepository->getSideBarCatdata($languageId);
+
+        return $categories->map(function ($cat) use ($isPb) {
+            $enDesc = $cat->descriptions->firstWhere('language_id', 1);
+            $pbDesc = $cat->descriptions->firstWhere('language_id', 2);
+
+            $enPayload = $this->decodeCategoryPayload($enDesc?->message, $cat->name ?? '');
+            $pbPayload = $this->decodeCategoryPayload($pbDesc?->message, '');
+
+            $nameEn = $enPayload['name'] ?: ($cat->name ?? '');
+            $namePb = $pbPayload['name'] ?: '';
+            $displayName = $isPb ? ($namePb ?: $nameEn) : ($nameEn ?: $namePb);
+
+            $externalUrl = trim((string) ($enPayload['external_url'] ?: $pbPayload['external_url'] ?: ''));
+            $sortOrder = $enPayload['sort_order'] ?? $cat->template_id;
+            $rawAccess = $cat->access_type ?? $enPayload['access_type'] ?? 1;
+            $isPublic = in_array($rawAccess, [null, 1, '1', 'public'], true);
+
+            $isExternal = false;
+            $url = '/noticeboard/' . $cat->template_id;
+            if ($externalUrl !== '') {
+                if (preg_match('/^https?:\/\//i', $externalUrl) || str_ends_with(strtolower($externalUrl), '.pdf')) {
+                    $isExternal = true;
+                    $url = preg_match('/^https?:\/\//i', $externalUrl) ? $externalUrl : '/' . ltrim($externalUrl, '/');
+                } else {
+                    $url = '/' . ltrim($externalUrl, '/');
+                }
+            }
+
+            return [
+                'template_id'          => $cat->template_id,
+                'public_id'            => $cat->public_id,
+                'name'                 => $displayName,
+                'name_en'              => $nameEn,
+                'name_pb'              => $namePb,
+                'url'                  => $url,
+                'external_url'         => $externalUrl ?: null,
+                'external'             => $isExternal,
+                'sort_order'           => (int) $sortOrder,
+                'access_type'          => $isPublic ? 1 : 2,
+                'status'               => (bool) $cat->status,
+                'display_on_home_page' => (bool) $cat->display_on_home_page,
+            ];
+        })
+        ->filter(fn ($item) => $item['access_type'] === 1)
+        ->sortBy([
+            ['sort_order', 'asc'],
+            ['template_id', 'asc'],
+        ])
+        ->values();
     }
 }

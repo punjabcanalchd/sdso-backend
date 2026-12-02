@@ -1,0 +1,262 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        $translations = [
+            // Login Page
+            [
+                'group' => 1,
+                'key' => 'LOGIN.BRAND_TITLE',
+                'en' => 'State Dam Safety Organization',
+                'pb' => 'ਰਾਜ ਡੈਮ ਸੁਰੱਖਿਆ ਸੰਗਠਨ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.BRAND_TAGLINE',
+                'en' => 'Ensuring dam safety and sustainable water resource management for a safer and water-secure future.',
+                'pb' => 'ਸੁਰੱਖਿਅਤ ਅਤੇ ਪਾਣੀ-ਸੁਰੱਖਿਅਤ ਭਵਿੱਖ ਲਈ ਡੈਮ ਸੁਰੱਖਿਆ ਅਤੇ ਟਿਕਾਊ ਜਲ ਸਰੋਤ ਪ੍ਰਬੰਧਨ ਨੂੰ ਯਕੀਨੀ ਬਣਾਉਣਾ।'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.SHORT_TITLE',
+                'en' => 'SDSO',
+                'pb' => 'ਐਸ.ਡੀ.ਐਸ.ਓ. (SDSO)'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.SECURE_ACCESS',
+                'en' => 'Secure Access',
+                'pb' => 'ਸੁਰੱਖਿਅਤ ਪਹੁੰਚ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.TITLE',
+                'en' => 'LOG IN',
+                'pb' => 'ਲਾਗ ਇਨ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.SUBTITLE',
+                'en' => 'Use your registered username or email address to access the portal.',
+                'pb' => 'ਪੋਰਟਲ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ ਆਪਣਾ ਰਜਿਸਟਰਡ ਯੂਜ਼ਰਨੇਮ ਜਾਂ ਈਮੇਲ ਪਤਾ ਵਰਤੋ।'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.HRMS_CODE',
+                'en' => 'HRMS CODE',
+                'pb' => 'ਐਚ.ਆਰ.ਐਮ.ਐਸ. ਕੋਡ (HRMS CODE)'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.ENTER_HRMS_CODE',
+                'en' => 'Enter HRMS CODE',
+                'pb' => 'HRMS ਕੋਡ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.HRMS_CODE_REQUIRED',
+                'en' => 'Please enter your HRMS CODE',
+                'pb' => 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ HRMS ਕੋਡ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.PASSWORD',
+                'en' => 'Password',
+                'pb' => 'ਪਾਸਵਰਡ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.ENTER_PASSWORD',
+                'en' => 'Enter password',
+                'pb' => 'ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.CAPTCHA',
+                'en' => 'Captcha',
+                'pb' => 'ਕੈਪਚਾ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.ENTER_CAPTCHA',
+                'en' => 'Enter Captcha',
+                'pb' => 'ਕੈਪਚਾ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.FORGOT_PASSWORD',
+                'en' => 'Forgot Password?',
+                'pb' => 'ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.SUBMIT',
+                'en' => 'Log In',
+                'pb' => 'ਲਾਗ ਇਨ ਕਰੋ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.BACK_TO_HOME',
+                'en' => 'Back to Home',
+                'pb' => 'ਮੁੱਖ ਪੰਨੇ \'ਤੇ ਵਾਪਸ ਜਾਓ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.SUCCESS',
+                'en' => 'Login successful',
+                'pb' => 'ਲਾਗ ਇਨ ਸਫਲ ਰਿਹਾ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.FAILED',
+                'en' => 'Login failed. Please try again',
+                'pb' => 'ਲਾਗ ਇਨ ਅਸਫਲ ਰਿਹਾ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.INVALID_CREDENTIALS',
+                'en' => 'Invalid credentials, This account is not registered.',
+                'pb' => 'ਗਲਤ ਵੇਰਵੇ, ਇਹ ਖਾਤਾ ਰਜਿਸਟਰਡ ਨਹੀਂ ਹੈ।'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.CAPTCHA_EXPIRED',
+                'en' => 'CAPTCHA expired. Please try again.',
+                'pb' => 'ਕੈਪਚਾ ਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.INVALID_REQUEST',
+                'en' => 'Invalid request',
+                'pb' => 'ਅਵੈਧ ਬੇਨਤੀ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.TOO_MANY_ATTEMPTS',
+                'en' => 'Too many login attempts. Please try again later.',
+                'pb' => 'ਬਹੁਤ ਜ਼ਿਆਦਾ ਲਾਗ ਇਨ ਕੋਸ਼ਿਸ਼ਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।'
+            ],
+            [
+                'group' => 1,
+                'key' => 'LOGIN.UNEXPECTED_ERROR',
+                'en' => 'An unexpected error occurred',
+                'pb' => 'ਇੱਕ ਅਣਕਿਆਸੀ ਗਲਤੀ ਹੋਈ'
+            ],
+            // Homepage Announcements & Important Links
+            [
+                'group' => 2,
+                'key' => 'HOME.ANNOUNCEMENTS',
+                'en' => 'Announcements',
+                'pb' => 'ਐਲਾਨ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.VIEW_ALL',
+                'en' => 'View All',
+                'pb' => 'ਸਾਰੇ ਦੇਖੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.IMPORTANT_LINKS',
+                'en' => 'Important Links',
+                'pb' => 'ਮਹੱਤਵਪੂਰਨ ਲਿੰਕ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.NO_IMPORTANT_LINKS',
+                'en' => 'No important links available.',
+                'pb' => 'ਕੋਈ ਮਹੱਤਵਪੂਰਨ ਲਿੰਕ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.LOADING_NOTICES',
+                'en' => 'Loading notices...',
+                'pb' => 'ਨੋਟਿਸ ਲੋਡ ਹੋ ਰਹੇ ਹਨ...'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.NO_ITEMS',
+                'en' => 'No items available.',
+                'pb' => 'ਕੋਈ ਆਈਟਮ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.PUBLISHED_ON',
+                'en' => 'Published on:',
+                'pb' => 'ਪ੍ਰਕਾਸ਼ਿਤ ਮਿਤੀ:'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.READ_MORE',
+                'en' => 'Read More',
+                'pb' => 'ਹੋਰ ਪੜ੍ਹੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.ABOUT_US',
+                'en' => 'About Us',
+                'pb' => 'ਸਾਡੇ ਬਾਰੇ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.LOADING',
+                'en' => 'Loading...',
+                'pb' => 'ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...'
+            ],
+            [
+                'group' => 2,
+                'key' => 'HOME.ABOUT_UNAVAILABLE',
+                'en' => 'About Us information is currently unavailable.',
+                'pb' => 'ਸਾਡੇ ਬਾਰੇ ਜਾਣਕਾਰੀ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।'
+            ],
+        ];
+
+        foreach ($translations as $item) {
+            $record = DB::table('translations')->where('translation_key', $item['key'])->first();
+            if (!$record) {
+                $keyId = DB::table('translations')->insertGetId([
+                    'group'           => $item['group'],
+                    'translation_key' => $item['key']
+                ], 'key_id');
+            } else {
+                $keyId = $record->key_id;
+            }
+
+            // Language 1 (EN)
+            $valEn = DB::table('translation_values')->where('key_id', $keyId)->where('language_id', 1)->first();
+            if (!$valEn) {
+                DB::table('translation_values')->insert([
+                    'key_id'      => $keyId,
+                    'language_id' => 1,
+                    'translation' => $item['en']
+                ]);
+            }
+
+            // Language 2 (PB)
+            $valPb = DB::table('translation_values')->where('key_id', $keyId)->where('language_id', 2)->first();
+            if (!$valPb) {
+                DB::table('translation_values')->insert([
+                    'key_id'      => $keyId,
+                    'language_id' => 2,
+                    'translation' => $item['pb']
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        // Intentionally left non-destructive so existing translations are preserved.
+    }
+};

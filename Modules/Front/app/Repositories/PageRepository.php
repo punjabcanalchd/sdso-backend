@@ -34,17 +34,17 @@ class PageRepository
     /**
      * Get active page with language-specific description.
      */
-    public function findPageWithDescriptions(
-        int $pageId,
-        int $languageId
-    ): ?Page {
+    public function findPageWithDescriptions(int $pageId, ?int $languageId = null): ?Page
+    {
         return Page::query()
             ->where('page_id', $pageId)
             ->where('status', 1)
             ->with([
                 'descriptions' => function ($query) use ($languageId) {
-                    $query->where('language_id', $languageId);
-                }
+                    if ($languageId !== null) {
+                        $query->where('language_id', $languageId);
+                    }
+                },
             ])
             ->first();
     }
