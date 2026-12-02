@@ -50,9 +50,10 @@ class NotificationService
 
             return [
                 'id' => $cat->template_id,
+                'public_id' => $cat->public_id,
                 'name' => $nameEn ?: $cat->name,
                 'name_pb' => $namePb,
-                'route' => '/noticeboard/' . $cat->template_id,
+                'route' => '/noticeboard/' . ($cat->public_id ?: $cat->template_id),
                 'notices' => $notices,
             ];
         });
@@ -159,13 +160,15 @@ class NotificationService
 
             $displayMessage = !empty($htmlBody) ? $htmlBody : $title;
 
-            $notificationArray[$value->category_name][$key] = [
+            $notificationArray[$categoryId][$key] = [
                 'id' => $value->template_id,
+                'public_id' => $value->public_id,
                 'title' => $title,
                 'description' => $htmlBody,
                 'message' => $displayMessage,
                 'publish_date' => $value->publish_date,
                 'upload_notice' => $value->upload_notice,
+                'file_url' => $value->upload_notice ? asset('uploads/' . $value->upload_notice) : null,
             ];
         }
 
@@ -338,7 +341,7 @@ class NotificationService
             $isPublic = in_array($rawAccess, [null, 1, '1', 'public'], true);
 
             $isExternal = false;
-            $url = '/noticeboard/' . $cat->template_id;
+            $url = '/noticeboard/' . ($cat->public_id ?: $cat->template_id);
             if ($externalUrl !== '') {
                 if (preg_match('/^https?:\/\//i', $externalUrl) || str_ends_with(strtolower($externalUrl), '.pdf')) {
                     $isExternal = true;

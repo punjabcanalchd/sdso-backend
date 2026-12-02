@@ -34,8 +34,8 @@ Route::prefix('front')->group(function () {
     // Route::get('/noticeboard-tabs', [NotificationController::class, 'tabs']);
     // Route::get('/ticker', [NotificationController::class, 'ticker']);
 
-    // Noticeboard details 
-    // Route::get('/noticeboard/{languageId?}/{id}', [NotificationController::class, 'noticeboard']);
+    // Noticeboard details
+    Route::get('/noticeboard/{languageId?}/{id?}', [NotificationController::class, 'noticeboard']);
   
 
 

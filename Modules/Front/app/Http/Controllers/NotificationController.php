@@ -59,12 +59,37 @@ class NotificationController extends Controller
     }
 
 
-public function noticeboard(int $languageId, int $id): JsonResponse
+public function noticeboard(string|int $languageId, string|int|null $id = null): JsonResponse
 {
     try {
+        if ($id === null) {
+            $id = $languageId;
+            $languageId = 1;
+        }
+
+        $resolvedLanguageId = match (strtolower(trim((string) $languageId))) {
+            '2', 'pb', 'pa' => 2,
+            default         => 1,
+        };
+
+        $categoryId = 0;
+        if (is_numeric($id)) {
+            $categoryId = (int) $id;
+        } else {
+            $category = \App\Models\CategoryTemplate::findByPublicId((string) $id);
+            $categoryId = $category ? (int) $category->template_id : 0;
+        }
+
+        if ($categoryId <= 0) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Noticeboard category not found.',
+            ], 404);
+        }
+
         $data = $this->notificationService->getNoticeboardPageData(
-            $id,
-            $languageId
+            $categoryId,
+            $resolvedLanguageId
         );
 
         if (!$data) {
