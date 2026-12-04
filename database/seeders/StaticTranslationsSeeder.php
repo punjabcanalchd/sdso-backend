@@ -409,6 +409,152 @@ class StaticTranslationsSeeder extends Seeder
                 'key' => 'HOME.ABOUT_UNAVAILABLE',
                 'en' => 'About Us information is currently unavailable.',
                 'pb' => 'ਸਾਡੇ ਬਾਰੇ ਜਾਣਕਾਰੀ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।'
+            ],
+            // Query Page
+            [
+                'group' => 2,
+                'key' => 'QUERY.TITLE',
+                'en' => 'Submit Your Query',
+                'pb' => 'ਆਪਣਾ ਸਵਾਲ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.SUBTITLE',
+                'en' => 'Please provide your details below. Our team will contact you shortly.',
+                'pb' => 'ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਆਪਣੇ ਵੇਰਵੇ ਦਿਓ। ਸਾਡੀ ਟੀਮ ਜਲਦੀ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੇਗੀ।'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.INFO_HEADING',
+                'en' => 'Query Information',
+                'pb' => 'ਸਵਾਲ ਦੀ ਜਾਣਕਾਰੀ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.FULL_NAME',
+                'en' => 'Full Name',
+                'pb' => 'ਪੂਰਾ ਨਾਮ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.ENTER_FULL_NAME',
+                'en' => 'Enter your full name',
+                'pb' => 'ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.EMAIL',
+                'en' => 'Email Address',
+                'pb' => 'ਈਮੇਲ ਪਤਾ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.ENTER_EMAIL',
+                'en' => 'Enter your email address',
+                'pb' => 'ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.MOBILE',
+                'en' => 'Mobile Number',
+                'pb' => 'ਮੋਬਾਈਲ ਨੰਬਰ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.ENTER_MOBILE',
+                'en' => 'Enter your mobile number',
+                'pb' => 'ਆਪਣਾ ਮੋਬਾਈਲ ਨੰਬਰ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.SUBJECT',
+                'en' => 'Subject',
+                'pb' => 'ਵਿਸ਼ਾ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.ENTER_SUBJECT',
+                'en' => 'Enter query subject',
+                'pb' => 'ਸਵਾਲ ਦਾ ਵਿਸ਼ਾ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.ADDRESS',
+                'en' => 'Address',
+                'pb' => 'ਪਤਾ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.ENTER_ADDRESS',
+                'en' => 'Enter your address',
+                'pb' => 'ਆਪਣਾ ਪਤਾ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.DETAILS',
+                'en' => 'Query Details',
+                'pb' => 'ਸਵਾਲ ਦਾ ਵੇਰਵਾ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.ENTER_DETAILS',
+                'en' => 'Enter your query details',
+                'pb' => 'ਆਪਣੇ ਸਵਾਲ ਦਾ ਵੇਰਵਾ ਦਰਜ ਕਰੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.SUBMIT',
+                'en' => 'Submit Query',
+                'pb' => 'ਸਵਾਲ ਭੇਜੋ'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.SUBMITTING',
+                'en' => 'Submitting your query...',
+                'pb' => 'ਤੁਹਾਡਾ ਸਵਾਲ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ...'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.SUBMIT_SUCCESS',
+                'en' => 'Your query has been submitted successfully.',
+                'pb' => 'ਤੁਹਾਡਾ ਸਵਾਲ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਕਰ ਲਿਆ ਗਿਆ ਹੈ।'
+            ],
+            [
+                'group' => 2,
+                'key' => 'QUERY.SUBMIT_ERROR',
+                'en' => 'Unable to submit your query. Please try again.',
+                'pb' => 'ਤੁਹਾਡਾ ਸਵਾਲ ਦਰਜ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।'
+            ],
+            // Common Dynamic Form Validation Messages
+            [
+                'group' => 1,
+                'key' => 'FORM.FILL_REQUIRED_FIELDS',
+                'en' => 'Please fill all required fields.',
+                'pb' => 'ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਲੋੜੀਂਦੇ ਖੇਤਰ ਭਰੋ।'
+            ],
+            [
+                'group' => 1,
+                'key' => 'FORM.PROCESSING',
+                'en' => 'Processing...',
+                'pb' => 'ਪ੍ਰਕਿਰਿਆ ਜਾਰੀ ਹੈ...'
+            ],
+            [
+                'group' => 1,
+                'key' => 'This field is required',
+                'en' => 'This field is required',
+                'pb' => 'ਇਹ ਖੇਤਰ ਲੋੜੀਂਦਾ ਹੈ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'Invalid input',
+                'en' => 'Invalid input',
+                'pb' => 'ਅਵੈਧ ਇਨਪੁਟ'
+            ],
+            [
+                'group' => 1,
+                'key' => 'Enter a positive number.',
+                'en' => 'Enter a positive number.',
+                'pb' => 'ਸਕਾਰਾਤਮਕ ਨੰਬਰ ਦਰਜ ਕਰੋ।'
             ]
         ];
 
