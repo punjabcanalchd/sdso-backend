@@ -3,6 +3,7 @@
 namespace Modules\Front\Services;
 
 use Modules\Front\Repositories\MenuRepository;
+use Illuminate\Support\Facades\Crypt;
 
 class MenuService
 {
@@ -12,30 +13,71 @@ class MenuService
 
     public function getActiveMenus($language)
     {
-        
-        // 1. Fetch ALL active menus with both English and Punjabi descriptions via repository
-        $allActiveMenus = $this->menuRepository->getActiveMenus($language);       
+        $allActiveMenus = $this->menuRepository->getActiveMenus($language);
+
         $tree = [];
         $mapped = [];
 
-        // 2. First pass: store them in a map by their ID and initialize an empty children collection
+        // First pass: Generate encrypted IDs
         foreach ($allActiveMenus as $menu) {
+
+            $menu->encrypted_id = $this->getEncryptedId($menu);
+
             $mapped[$menu->menu_id] = $menu;
-            $mapped[$menu->menu_id]->setRelation('children', collect());
+
+            $mapped[$menu->menu_id]->setRelation(
+                'children',
+                collect()
+            );
         }
 
-        // 3. Second pass: attach children to their parents
+        // Second pass: Build parent-child hierarchy
         foreach ($allActiveMenus as $menu) {
+
             if ($menu->parent_id && isset($mapped[$menu->parent_id])) {
-                // If it has an active parent, add it to the parent's children collection
+
                 $mapped[$menu->parent_id]->children->push($menu);
-            } elseif (! $menu->parent_id) {
-                // If it has no parent, it's a top-level menu
+
+            } elseif (!$menu->parent_id) {
+
                 $tree[] = $menu;
             }
         }
 
-        // 4. Return the infinitely nested tree
         return collect($tree);
+    }
+
+    /**
+     * Generate encrypted IDs for pages, noticeboard and media.
+     */
+    private function getEncryptedId($menu): ?string
+    {
+        $id = null;
+
+        // Page menu
+        if ((int) $menu->link_type === 0) {
+
+            $id = $menu->page_id;
+        }
+
+        // Noticeboard and Media IDs are stored in external_link
+        elseif (!empty($menu->external_link)) {
+
+            $link = trim($menu->external_link);
+
+            if (preg_match(
+                '#^(noticeboard|media)/(\d+)/?$#i',
+                $link,
+                $matches
+            )) {
+                $id = $matches[2];
+            }
+        }
+
+        if (empty($id)) {
+            return null;
+        }
+
+        return Crypt::encryptString((string) $id);
     }
 }

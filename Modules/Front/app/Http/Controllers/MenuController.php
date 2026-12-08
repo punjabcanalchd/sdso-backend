@@ -4,6 +4,7 @@ namespace Modules\Front\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Modules\Front\Services\MenuService;
+use Illuminate\Http\Request;
 
 class MenuController extends Controller
 {
@@ -11,11 +12,12 @@ class MenuController extends Controller
         private MenuService $menuService
     ) {}
 
-    public function index()
-    {
+    public function index(Request $request)
+    {    
+        $language = $request->get('language', 'en');    
         return response()->json([
             'success' => true,
-            'data' => $this->menuService->getActiveMenus(),
+            'data' => $this->menuService->getActiveMenus($language),
         ]);
     }
 }

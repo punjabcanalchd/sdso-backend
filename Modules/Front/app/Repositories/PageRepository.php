@@ -32,10 +32,12 @@ class PageRepository
     }
 
     /**
-     * Get active page with language-specific description.
+     * Get active page with language-specific descriptions.
      */
-    public function findPageWithDescriptions(int $pageId, ?int $languageId = null): ?Page
-    {
+    public function findPageWithDescriptions(
+        int $pageId,
+        ?int $languageId = null
+    ): ?Page {
         return Page::query()
             ->where('page_id', $pageId)
             ->where('status', 1)

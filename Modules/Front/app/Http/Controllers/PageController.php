@@ -2,8 +2,12 @@
 
 namespace Modules\Front\Http\Controllers;
 
+
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Modules\Front\Services\PageService;
 
 class PageController extends Controller
@@ -12,22 +16,58 @@ class PageController extends Controller
         private PageService $pageService
     ) {}
 
-    // Get a single page by page ID and language ID
-    public function show( int $pageId, int $languageId ): JsonResponse { 
+    /**
+     * Get a single page by encrypted page ID and language.
+     */
+    public function show(string $language = 'en', string $pageId): JsonResponse {
+        try {
+            // Validate language
+            if (!in_array($language, ['en', 'pb'], true)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid language.',
+                    'data' => null,
+                ], 400);
+            }
 
-        $page = $this->pageService->getPageByIdAndLanguage($pageId, $languageId);
+            // Decrypt page ID
+            $decryptedPageId = Crypt::decryptString($pageId);
 
-        if (!$page) {
+            // Validate decrypted ID
+            if (!ctype_digit($decryptedPageId) || (int) $decryptedPageId <= 0) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid page ID.',
+                    'data' => null,
+                ], 400);
+            }
+
+            // Fetch page using actual numeric ID
+            $page = $this->pageService->getPageByIdAndLanguage(
+                (int) $decryptedPageId,
+                $language
+            );
+
+            if (!$page) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Page not found for the selected language.',
+                    'data' => null,
+                ], 404);
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Page retrieved successfully.',
+                'data' => $page,
+            ], 200);
+
+        } catch (DecryptException $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Page not found for the selected language.',
+                'message' => 'Invalid encrypted page ID.',
                 'data' => null,
-            ], 404);
+            ], 400);
         }
-
-        return response()->json([
-            'success' => true,
-            'data' => $page,
-        ]);
     }
 }
