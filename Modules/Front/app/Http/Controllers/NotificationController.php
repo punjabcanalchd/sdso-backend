@@ -62,27 +62,21 @@ class NotificationController extends Controller
 
 
 
-public function noticeboard(string $languageId, string $id = null): JsonResponse
+public function noticeboard(string $language, ?string $id = null): JsonResponse
 {
-
     try {
 
-        if ($id === null) {
-            $id = $languageId;
-            $languageId = 1;
-        }
-
         // Resolve language
-        $resolvedLanguageId = match (strtolower(trim((string) $languageId))) {
-            '2', 'pb', 'pa' => 2,
+        $resolvedLanguageId = match (strtolower(trim($language))) {
+            'en' => 1,
+            'pb' => 2,
             default => 1,
         };
 
+        $id = trim($id ?? '');
         $categoryId = 0;
 
-        $id = trim((string) $id);
-
-        // Decrypt encrypted ID
+        // Decrypt ID
         try {
             $decryptedId = Crypt::decryptString($id);
 
@@ -92,7 +86,7 @@ public function noticeboard(string $languageId, string $id = null): JsonResponse
 
         } catch (DecryptException $e) {
 
-            // Backward compatibility: numeric ID or public ID
+            // Backward compatibility
             if (is_numeric($id)) {
                 $categoryId = (int) $id;
             } else {
@@ -107,15 +101,16 @@ public function noticeboard(string $languageId, string $id = null): JsonResponse
         if ($categoryId <= 0) {
             return response()->json([
                 'status' => false,
-                'message' => 'Noticeboard category not found.',
-            ], 404);
+                'message' => 'Invalid noticeboard ID.',
+            ], 400);
         }
 
+        // Fetch noticeboard data
         $data = $this->notificationService->getNoticeboardPageData(
             $categoryId,
             $resolvedLanguageId
         );
-    
+
         if (!$data) {
             return response()->json([
                 'status' => false,
@@ -139,58 +134,4 @@ public function noticeboard(string $languageId, string $id = null): JsonResponse
     }
 }
 
-// public function noticeboard(string|int $languageId, string|int|null $id = null): JsonResponse
-// {
-//     try {
-//         if ($id === null) {
-//             $id = $languageId;
-//             $languageId = 1;
-//         }
-
-//         $resolvedLanguageId = match (strtolower(trim((string) $languageId))) {
-//             '2', 'pb', 'pa' => 2,
-//             default         => 1,
-//         };
-
-//         $categoryId = 0;
-//         if (is_numeric($id)) {
-//             $categoryId = (int) $id;
-//         } else {
-//             $category = \App\Models\CategoryTemplate::findByPublicId((string) $id);
-//             $categoryId = $category ? (int) $category->template_id : 0;
-//         }
-
-//         if ($categoryId <= 0) {
-//             return response()->json([
-//                 'status' => false,
-//                 'message' => 'Noticeboard category not found.',
-//             ], 404);
-//         }
-
-//         $data = $this->notificationService->getNoticeboardPageData(
-//             $categoryId,
-//             $resolvedLanguageId
-//         );
-
-//         if (!$data) {
-//             return response()->json([
-//                 'status' => false,
-//                 'message' => 'Noticeboard category not found.',
-//             ], 404);
-//         }
-
-//         return response()->json([
-//             'status' => true,
-//             'message' => 'Noticeboard page data retrieved successfully.',
-//             'data' => $data,
-//         ], 200);
-
-//     } catch (\Exception $e) {
-//         return response()->json([
-//             'status' => false,
-//             'message' => 'An error occurred while fetching noticeboard data.',
-//             'error' => config('app.debug') ? $e->getMessage() : null,
-//         ], 500);
-//     }
-// }
 }
