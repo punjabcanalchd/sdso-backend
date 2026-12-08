@@ -16,17 +16,15 @@ Route::prefix('front')->group(function () {
     Route::get('/translations/{language?}', [TranslationController::class, 'index'])->where('language', 'en|pb');
 
     // Pages
-   Route::get('/pages/{language}/{pageId}', [PageController::class, 'show'])
-    ->where('language', 'en|pb');
-    Route::get(
-            '/noticeboard/{language}/{id}',
-            [NotificationController::class, 'noticeboard']
-        )->where('language', 'en|pb');
+    Route::get('/pages/{language}/{pageId}', [PageController::class, 'show'])
+        ->where('language', 'en|pb');
+    Route::get('/noticeboard/{language}/{id}', [NotificationController::class, 'noticeboard'])
+        ->where('language', 'en|pb');
+    Route::get('/noticeboard/{id}', [NotificationController::class, 'noticeboard']);
     Route::get('/home', [HomeController::class, 'index']);
 
-    // Gallery & Media
+    // Gallery
     Route::get('/gallery/{id?}', [GalleryController::class, 'showGallery']);
-    Route::get('/media/{id?}', [GalleryController::class, 'showGallery']);
     Route::get('/work-gallery', [GalleryController::class, 'index']);
     Route::post('/query',[SaveQueryController::class, 'store']);
 });

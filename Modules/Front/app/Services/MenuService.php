@@ -3,7 +3,7 @@
 namespace Modules\Front\Services;
 
 use Modules\Front\Repositories\MenuRepository;
-use Illuminate\Support\Facades\Crypt;
+use Modules\Front\Support\UrlIdCodec;
 
 class MenuService
 {
@@ -66,7 +66,7 @@ class MenuService
             $link = trim($menu->external_link);
 
             if (preg_match(
-                '#^(noticeboard|media)/(\d+)/?$#i',
+                '#^/?(noticeboard|media)/(\d+)/?$#i',
                 $link,
                 $matches
             )) {
@@ -78,6 +78,6 @@ class MenuService
             return null;
         }
 
-        return Crypt::encryptString((string) $id);
+        return UrlIdCodec::encode($id);
     }
 }

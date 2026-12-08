@@ -3,11 +3,11 @@
 namespace Modules\Front\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\CategoryTemplate;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Modules\Front\Services\NotificationService;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Contracts\Encryption\DecryptException;
+use Modules\Front\Support\UrlIdCodec;
 
 class NotificationController extends Controller
 {
@@ -62,39 +62,30 @@ class NotificationController extends Controller
 
 
 
-public function noticeboard(string $language, ?string $id = null): JsonResponse
+public function noticeboard(string|int $languageId, string|int|null $id = null): JsonResponse
 {
     try {
+        if ($id === null) {
+            $id = $languageId;
+            $languageId = 1;
+        }
 
         // Resolve language
-        $resolvedLanguageId = match (strtolower(trim($language))) {
-            'en' => 1,
-            'pb' => 2,
+        $resolvedLanguageId = match (strtolower(trim((string) $languageId))) {
+            '2', 'pb', 'pa' => 2,
             default => 1,
         };
 
-        $id = trim($id ?? '');
-        $categoryId = 0;
+        $rawId = trim((string) ($id ?? ''));
+        $categoryId = UrlIdCodec::decodePositiveInt($rawId) ?? 0;
 
-        // Decrypt ID
-        try {
-            $decryptedId = Crypt::decryptString($id);
-
-            if (is_numeric($decryptedId)) {
-                $categoryId = (int) $decryptedId;
-            }
-
-        } catch (DecryptException $e) {
-
-            // Backward compatibility
-            if (is_numeric($id)) {
-                $categoryId = (int) $id;
+        // Backward compatibility: numeric ID or public ID
+        if ($categoryId <= 0 && $rawId !== '') {
+            if (is_numeric($rawId)) {
+                $categoryId = (int) $rawId;
             } else {
-                $category = \App\Models\CategoryTemplate::findByPublicId($id);
-
-                $categoryId = $category
-                    ? (int) $category->template_id
-                    : 0;
+                $category = CategoryTemplate::findByPublicId($rawId);
+                $categoryId = $category ? (int) $category->template_id : 0;
             }
         }
 

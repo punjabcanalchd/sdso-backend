@@ -4,7 +4,7 @@ namespace Modules\Front\Services;
 
 use Modules\Front\Repositories\PageRepository;
 use Modules\Admin\Repositories\SettingRepository;
-use Illuminate\Support\Facades\Crypt;
+use Modules\Front\Support\UrlIdCodec;
 
 class PageService
 {
@@ -61,7 +61,7 @@ class PageService
 
         return [
             'page_id'          => $page->page_id,
-            'encrypted_id'     => Crypt::encryptString((string) $page->page_id),
+            'encrypted_id'     => UrlIdCodec::encode($page->page_id),
             'page_banner'      => $page->page_banner,
             'slug'             => $page->slug,
             'page_type'        => $page->page_type,
