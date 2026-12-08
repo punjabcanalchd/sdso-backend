@@ -21,8 +21,8 @@ class FooterService
 
         return [
             'columns' => $this->getFooterColumns($languageId, $lang),
-            'top_links' => $this->getTopFooterLinks($lang),
-            'top_links_title' => ($lang === 'pb') ? 'ਨੀਤੀਆਂ ਅਤੇ ਸਹਾਇਤਾ' : 'Policies & Help',
+            //'top_links' => $this->getTopFooterLinks($lang),
+            //'top_links_title' => ($lang === 'pb') ? 'ਨੀਤੀਆਂ ਅਤੇ ਸਹਾਇਤਾ' : 'Policies & Help',
             'partner_logos' => $this->getPartnerLogos(),
             'copyright' => $this->getCopyrightInfo($lang),
             'stats' => $this->getFooterStats(),
@@ -59,6 +59,7 @@ class FooterService
             }
 
             $links = [];
+            
             if (!empty($menuIds)) {
                 $menus = $this->footerRepository->getMenusByIds($menuIds);
 

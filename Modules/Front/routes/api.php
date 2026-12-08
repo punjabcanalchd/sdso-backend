@@ -11,11 +11,10 @@ use Modules\Front\Http\Controllers\TranslationController;
 use Modules\Front\Http\Controllers\SaveQueryController;
 
 Route::prefix('front')->group(function () {
-    Route::get('/home/{language?}', [HomeController::class, 'index'])
-    ->where('language', 'en|pb');
+    Route::get('/home/{language?}', [HomeController::class, 'index'])->where('language', 'en|pb');
     // Dynamic Translations
-    Route::get('/translations/{language?}', [TranslationController::class, 'index'])
-        ->where('language', 'en|pb');
+    Route::get('/translations/{language?}', [TranslationController::class, 'index'])->where('language', 'en|pb');
+
     // Pages
    Route::get('/pages/{language}/{pageId}', [PageController::class, 'show'])
     ->where('language', 'en|pb');
