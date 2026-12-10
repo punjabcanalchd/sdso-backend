@@ -5,6 +5,7 @@ namespace Modules\Front\Services;
 use App\Models\Menu;
 use Carbon\Carbon;
 use Modules\Front\Repositories\FooterRepository;
+use Modules\Front\Support\UrlIdCodec;
 
 class FooterService
 {
@@ -71,7 +72,7 @@ class FooterService
                         ? ($m->descriptions->firstWhere('language_id', 2)?->message ?? $m->englishDescription?->message ?? $m->title)
                         : ($m->englishDescription?->message ?? $m->title);
 
-                    $resolved = $this->resolveMenuLink($m);
+                    $resolved = $this->resolveMenuLink($m, $lang);
 
                     $links[] = [
                         'id' => $m->menu_id,
@@ -150,7 +151,8 @@ class FooterService
                     $key = strtolower(trim($img->title));
                     $local = $localMap[$key] ?? null;
 
-                    $imageUrl = !empty($img->image) ? asset($img->image) : ($local['img'] ?? 'assets/images/front/footer/india-gov-logo.png');
+                    $imagePath = $img->image_name ?: $img->image;
+                    $imageUrl = !empty($imagePath) ? asset($imagePath) : ($local['img'] ?? 'assets/images/front/footer/india-gov-logo.png');
                     $name = !empty($img->title) ? $img->title : ($local['name'] ?? 'Govt of India');
 
                     $logos[] = [
@@ -225,18 +227,28 @@ class FooterService
     /**
      * Helper to resolve Menu link into Angular route or external URL.
      */
-    private function resolveMenuLink(Menu $m): array
+    private function resolveMenuLink(Menu $m, string $lang = 'en'): array
     {
-        if (!empty($m->page_id)) {
-            return ['url' => "/pages/{$m->page_id}/1", 'external' => false];
+        if ((int) ($m->link_type ?? 0) === 0 && !empty($m->page_id)) {
+            return [
+                'url' => "/pages/{$lang}/" . UrlIdCodec::encode($m->page_id),
+                'external' => false,
+            ];
         }
 
         if (!empty($m->external_link)) {
-            return $this->resolveLinkString($m->external_link);
+            return $this->resolveLinkString($m->external_link, $lang);
+        }
+
+        if (!empty($m->page_id)) {
+            return [
+                'url' => "/pages/{$lang}/" . UrlIdCodec::encode($m->page_id),
+                'external' => false,
+            ];
         }
 
         if (!empty($m->url)) {
-            return $this->resolveLinkString($m->url);
+            return $this->resolveLinkString($m->url, $lang);
         }
 
         return ['url' => '/', 'external' => false];
@@ -245,24 +257,8 @@ class FooterService
     /**
      * Helper to resolve arbitrary link string.
      */
-    private function resolveLinkString(?string $link): array
+    private function resolveLinkString(?string $link, string $lang = 'en'): array
     {
-        if (empty($link)) {
-            return ['url' => '/', 'external' => false];
-        }
-
-        $trimmed = trim($link);
-
-        if (preg_match('/^https?:\/\//i', $trimmed)) {
-            return ['url' => $trimmed, 'external' => true];
-        }
-
-        if (str_ends_with(strtolower($trimmed), '.pdf')) {
-            $fileUrl = str_starts_with($trimmed, '/') ? $trimmed : '/' . $trimmed;
-            return ['url' => $fileUrl, 'external' => true];
-        }
-
-        $route = str_starts_with($trimmed, '/') ? $trimmed : '/' . $trimmed;
-        return ['url' => $route, 'external' => false];
+        return UrlIdCodec::resolveLink($link, $lang);
     }
 }

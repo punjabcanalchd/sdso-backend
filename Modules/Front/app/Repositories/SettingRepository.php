@@ -54,6 +54,8 @@ class SettingRepository
             'cabinet_minister_logo_heading_pb',
             'cabinet_minister_logo_sub_heading_en',
             'cabinet_minister_logo_sub_heading_pb',
+            'website_default_banner',
+            'default_page_banner',
         ];
 
         return $this->getSettingsByKeys($keys);

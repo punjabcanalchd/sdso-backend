@@ -64,6 +64,7 @@ class SettingService
             'website_name'        => $websiteName,
             'headline'            => $headline,
             'site_icon'           => $this->resolveMediaUrl($raw->get('website_icon') ?: $raw->get('site_icon')),
+            'default_banner'      => $this->resolveMediaUrl($raw->get('website_default_banner') ?: $raw->get('default_page_banner')),
             'officials_enabled'   => $isOfficialsActive,
             'chief_minister'      => [
                 'logo'        => $this->resolveMediaUrl($raw->get('chief_minister_logo')),

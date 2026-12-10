@@ -3,9 +3,11 @@
 namespace Modules\Front\Services;
 
 use App\Models\NoticeboardTemplate;
+use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Modules\Front\Repositories\NotificationRepository;
+use Modules\Front\Support\UrlIdCodec;
 
 class NotificationService
 {
@@ -48,12 +50,15 @@ class NotificationService
                     return $this->formatNotice($item);
                 });
 
+            $encryptedId = UrlIdCodec::encode($cat->template_id);
+
             return [
                 'id' => $cat->template_id,
                 'public_id' => $cat->public_id,
+                'encrypted_id' => $encryptedId,
                 'name' => $nameEn ?: $cat->name,
                 'name_pb' => $namePb,
-                'route' => '/noticeboard/' . ($cat->public_id ?: $cat->template_id),
+                'route' => '/noticeboard/' . $encryptedId,
                 'notices' => $notices,
             ];
         });
@@ -172,13 +177,42 @@ class NotificationService
             ];
         }
 
+        if ($categoryData) {
+            $categoryData->setAttribute('encrypted_id', UrlIdCodec::encode($categoryData->template_id));
+        }
+
+        $bannerUrl = $this->resolveDefaultBannerUrl();
+
         return [
             'noticeboard_data' => $noticeboardData,
             'notificationarray' => $notificationArray,
             'cid' => $categoryId,
             'category_data' => $categoryData,
             'module_meta_title' => $moduleMetaTitle,
+            'banner_url' => $bannerUrl,
         ];
+    }
+
+    /**
+     * Resolve default banner image URL from site settings when configured.
+     */
+    private function resolveDefaultBannerUrl(): ?string
+    {
+        $raw = Setting::whereIn('config_key', ['website_default_banner', 'default_page_banner'])
+            ->pluck('config_value', 'config_key');
+
+        $path = $raw->get('website_default_banner') ?: $raw->get('default_page_banner');
+        if (empty($path)) {
+            return null;
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        $clean = ltrim($path, '/');
+
+        return str_starts_with($clean, 'uploads/') ? asset($clean) : asset('uploads/' . $clean);
     }
 
     /**
@@ -322,9 +356,10 @@ class NotificationService
     public function getImportantLinkOnHomePage(int $languageId = 1)
     {
         $isPb = ($languageId === 2);
+        $langCode = $isPb ? 'pb' : 'en';
         $categories = $this->notificationRepository->getSideBarCatdata($languageId);
 
-        return $categories->map(function ($cat) use ($isPb) {
+        return $categories->map(function ($cat) use ($isPb, $langCode) {
             $enDesc = $cat->descriptions->firstWhere('language_id', 1);
             $pbDesc = $cat->descriptions->firstWhere('language_id', 2);
 
@@ -340,20 +375,19 @@ class NotificationService
             $rawAccess = $cat->access_type ?? $enPayload['access_type'] ?? 1;
             $isPublic = in_array($rawAccess, [null, 1, '1', 'public'], true);
 
+            $encryptedId = UrlIdCodec::encode($cat->template_id);
             $isExternal = false;
-            $url = '/noticeboard/' . ($cat->public_id ?: $cat->template_id);
+            $url = "/noticeboard/{$langCode}/{$encryptedId}";
             if ($externalUrl !== '') {
-                if (preg_match('/^https?:\/\//i', $externalUrl) || str_ends_with(strtolower($externalUrl), '.pdf')) {
-                    $isExternal = true;
-                    $url = preg_match('/^https?:\/\//i', $externalUrl) ? $externalUrl : '/' . ltrim($externalUrl, '/');
-                } else {
-                    $url = '/' . ltrim($externalUrl, '/');
-                }
+                $resolved = UrlIdCodec::resolveLink($externalUrl, $langCode);
+                $isExternal = $resolved['external'];
+                $url = $resolved['url'];
             }
 
             return [
                 'template_id'          => $cat->template_id,
                 'public_id'            => $cat->public_id,
+                'encrypted_id'         => $encryptedId,
                 'name'                 => $displayName,
                 'name_en'              => $nameEn,
                 'name_pb'              => $namePb,

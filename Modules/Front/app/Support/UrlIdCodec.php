@@ -50,4 +50,38 @@ class UrlIdCodec
 
         return null;
     }
+
+    /**
+     * Resolve an arbitrary internal/external menu link string into a URL-safe frontend route.
+     */
+    public static function resolveLink(?string $link, string $lang = 'en'): array
+    {
+        $trimmed = trim((string) ($link ?? ''));
+        if ($trimmed === '') {
+            return ['url' => '/', 'external' => false];
+        }
+
+        if (preg_match('/^https?:\/\//i', $trimmed)) {
+            return ['url' => $trimmed, 'external' => true];
+        }
+
+        if (str_ends_with(strtolower($trimmed), '.pdf')) {
+            return ['url' => '/' . ltrim($trimmed, '/'), 'external' => true];
+        }
+
+        if (preg_match('#^/?(noticeboard|media|pages)/(?:(en|pb)/)?(\d+)/?$#i', $trimmed, $matches)) {
+            $type = strtolower($matches[1]);
+            $resolvedLang = !empty($matches[2]) ? strtolower($matches[2]) : $lang;
+
+            return [
+                'url' => "/{$type}/{$resolvedLang}/" . self::encode($matches[3]),
+                'external' => false,
+            ];
+        }
+
+        return [
+            'url' => '/' . ltrim($trimmed, '/'),
+            'external' => false,
+        ];
+    }
 }
