@@ -47,9 +47,12 @@ class SettingService
             $headline = $websiteName;
         }
 
-        // 5. Government Officials Toggle
+        // 5. Government Officials & File Upload Size Status Toggles
         $officialsStatus = $raw->get('toogle_status') ?: $raw->get('government_officials_toggle', '1');
         $isOfficialsActive = in_array((string)$officialsStatus, ['1', 'active', 'true'], true);
+
+        $fileSizeStatus = $raw->get('file_size_status', '1');
+        $isFileSizeActive = in_array((string)$fileSizeStatus, ['1', 'active', 'true'], true);
 
         return [
             'logo'                => $this->resolveMediaUrl($primaryLogo),
@@ -65,6 +68,9 @@ class SettingService
             'headline'            => $headline,
             'site_icon'           => $this->resolveMediaUrl($raw->get('website_icon') ?: $raw->get('site_icon')),
             'default_banner'      => $this->resolveMediaUrl($raw->get('website_default_banner') ?: $raw->get('default_page_banner')),
+            'ln_bg_color'         => $raw->get('ln_bg_color') ?: null,
+            'ln_txt_color'        => $raw->get('ln_txt_color') ?: null,
+            'file_size_status'    => $isFileSizeActive,
             'officials_enabled'   => $isOfficialsActive,
             'chief_minister'      => [
                 'logo'        => $this->resolveMediaUrl($raw->get('chief_minister_logo')),
