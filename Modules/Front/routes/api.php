@@ -8,6 +8,7 @@ use Modules\Front\Http\Controllers\MenuController;
 use Modules\Front\Http\Controllers\NotificationController;
 use Modules\Front\Http\Controllers\PageController;
 use Modules\Front\Http\Controllers\SearchController;
+use Modules\Front\Http\Controllers\SettingController;
 use Modules\Front\Http\Controllers\TranslationController;
 use Modules\Front\Http\Controllers\SaveQueryController;
 
@@ -27,6 +28,9 @@ Route::prefix('front')->group(function () {
     // Search
     Route::get('/search/{language?}', [SearchController::class, 'index'])
         ->where('language', 'en|pb');
+
+    // Site Theme
+    Route::post('/theme', [SettingController::class, 'updateTheme']);
 
     // Gallery
     Route::get('/gallery/{id?}', [GalleryController::class, 'showGallery']);

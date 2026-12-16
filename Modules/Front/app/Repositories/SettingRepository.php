@@ -58,9 +58,23 @@ class SettingRepository
             'default_page_banner',
             'ln_bg_color',
             'ln_txt_color',
+            'site_theme_color',
+            'site_theme_text_color',
             'file_size_status',
         ];
 
         return $this->getSettingsByKeys($keys);
+    }
+
+    /**
+     * Persist the public site theme colors into the settings table.
+     */
+    public function updateThemeColor(string $themeColor, ?string $textColor = null): void
+    {
+        Setting::setValue('site_theme_color', $themeColor);
+
+        if ($textColor !== null) {
+            Setting::setValue('site_theme_text_color', $textColor);
+        }
     }
 }

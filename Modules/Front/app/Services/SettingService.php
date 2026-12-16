@@ -68,9 +68,11 @@ class SettingService
             'headline'            => $headline,
             'site_icon'           => $this->resolveMediaUrl($raw->get('website_icon') ?: $raw->get('site_icon')),
             'default_banner'      => $this->resolveMediaUrl($raw->get('website_default_banner') ?: $raw->get('default_page_banner')),
-            'ln_bg_color'         => $raw->get('ln_bg_color') ?: null,
-            'ln_txt_color'        => $raw->get('ln_txt_color') ?: null,
-            'file_size_status'    => $isFileSizeActive,
+            'ln_bg_color'           => $raw->get('ln_bg_color') ?: null,
+            'ln_txt_color'          => $raw->get('ln_txt_color') ?: null,
+            'site_theme_color'      => $raw->get('site_theme_color') ?: null,
+            'site_theme_text_color' => $raw->get('site_theme_text_color') ?: null,
+            'file_size_status'      => $isFileSizeActive,
             'officials_enabled'   => $isOfficialsActive,
             'chief_minister'      => [
                 'logo'        => $this->resolveMediaUrl($raw->get('chief_minister_logo')),
@@ -105,5 +107,32 @@ class SettingService
         }
 
         return asset('uploads/' . $clean);
+    }
+
+    /**
+     * Save public site theme color and return the normalized payload.
+     */
+    public function updateThemeColor(string $themeColor, ?string $textColor = null): array
+    {
+        $normalizedColor = $this->normalizeHexColor($themeColor);
+        $normalizedText = $textColor ? $this->normalizeHexColor($textColor) : '#ffffff';
+
+        $this->settingRepository->updateThemeColor($normalizedColor, $normalizedText);
+
+        return [
+            'site_theme_color'      => $normalizedColor,
+            'site_theme_text_color' => $normalizedText,
+        ];
+    }
+
+    private function normalizeHexColor(string $color): string
+    {
+        $trimmed = strtolower(trim($color));
+        if (preg_match('/^#([a-f0-9]{3})$/', $trimmed, $m)) {
+            $c = $m[1];
+            return '#' . $c[0] . $c[0] . $c[1] . $c[1] . $c[2] . $c[2];
+        }
+
+        return $trimmed;
     }
 }
