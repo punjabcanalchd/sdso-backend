@@ -7,6 +7,7 @@ use Modules\Front\Http\Controllers\HomeController;
 use Modules\Front\Http\Controllers\MenuController;
 use Modules\Front\Http\Controllers\NotificationController;
 use Modules\Front\Http\Controllers\PageController;
+use Modules\Front\Http\Controllers\SearchController;
 use Modules\Front\Http\Controllers\TranslationController;
 use Modules\Front\Http\Controllers\SaveQueryController;
 
@@ -22,6 +23,10 @@ Route::prefix('front')->group(function () {
         ->where('language', 'en|pb');
     Route::get('/noticeboard/{id}', [NotificationController::class, 'noticeboard']);
     Route::get('/home', [HomeController::class, 'index']);
+
+    // Search
+    Route::get('/search/{language?}', [SearchController::class, 'index'])
+        ->where('language', 'en|pb');
 
     // Gallery
     Route::get('/gallery/{id?}', [GalleryController::class, 'showGallery']);
