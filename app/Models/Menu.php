@@ -91,6 +91,11 @@ class Menu extends Model
         return $this->hasMany(MenuDescription::class, 'menu_id', 'menu_id');
     }
 
+    public function description()
+    {
+        return $this->hasMany(MenuDescription::class, 'menu_id', 'menu_id');
+    }
+
     /**
      * Get the English description.
      */

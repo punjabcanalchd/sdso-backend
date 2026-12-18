@@ -11,6 +11,7 @@ use Modules\Front\Http\Controllers\SearchController;
 use Modules\Front\Http\Controllers\SettingController;
 use Modules\Front\Http\Controllers\TranslationController;
 use Modules\Front\Http\Controllers\SaveQueryController;
+use Modules\Front\Http\Controllers\FrontController;
 
 Route::prefix('front')->group(function () {
     Route::get('/home/{language?}', [HomeController::class, 'index'])->where('language', 'en|pb');
@@ -35,5 +36,6 @@ Route::prefix('front')->group(function () {
     // Gallery
     Route::get('/gallery/{id?}', [GalleryController::class, 'showGallery']);
     Route::get('/work-gallery', [GalleryController::class, 'index']);
+    Route::get('/sitemap/{language}', [FrontController::class, 'sitemap'])->where('language', 'en|pb');
     Route::post('/query',[SaveQueryController::class, 'store']);
 });

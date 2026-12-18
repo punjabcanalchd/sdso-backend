@@ -46,6 +46,15 @@ class CategoryTemplate extends Model
         return $this->hasOne(CategoryTemplateDescription::class,'template_id','template_id')->where('language_id',default_language);
     }
 
+    public function CategoryDescription()
+    {
+        return $this->hasOne(
+            CategoryTemplateDescription::class,
+            'template_id',
+            'template_id'
+        );
+    }
+
     /**
      * Get the description or the noticeboard category name.
      */

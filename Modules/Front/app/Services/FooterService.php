@@ -164,7 +164,7 @@ class FooterService
                 return $logos;
             }
         }
-
+        
         // Default local logos list if slider empty
         return [
             ['name' => 'Data Gov', 'imageUrl' => 'assets/images/front/footer/data-gov-logo.png', 'linkUrl' => 'https://data.gov.in/'],
