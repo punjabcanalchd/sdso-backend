@@ -13,13 +13,16 @@ class SliderService
         $this->repository = $repository;
     }
 
-    public function getHomeSliders()
+    public function getHomeSliders(): array
     {
-        $homeSlider = $this->repository->getHomeSliderImages();
+        $data = $this->repository->getHomeSliderData();
+        $homeSlider = $data['images'];
 
         return [
-            'results' => $homeSlider,
-            'total'   => count($homeSlider),
+            'results'                => $homeSlider,
+            'total'                  => count($homeSlider),
+            'enable_animated_banner' => $data['enable_animated_banner'],
+            'slider_timing'          => $data['slider_timing'],
         ];
     }
 }

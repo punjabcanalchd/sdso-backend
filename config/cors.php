@@ -5,6 +5,7 @@ return [
     'paths' => [
 
         'api/*',
+        'uploads/*',
         'sanctum/csrf-cookie',
     ],
 
@@ -16,15 +17,15 @@ return [
     ],
 
     'allowed_origins_patterns' => [],
+    'allowed_headers' => ['*'],
+    // 'allowed_headers' => [
 
-    'allowed_headers' => [
-
-        'Content-Type',
-        'X-Requested-With',
-        'Authorization',
-        'Accept',
-        'Origin',
-    ],
+    //     'Content-Type',
+    //     'X-Requested-With',
+    //     'Authorization',
+    //     'Accept',
+    //     'Origin',
+    // ],
 
     'exposed_headers' => [],
 

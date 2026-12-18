@@ -33,6 +33,7 @@ use Modules\Admin\Http\Controllers\Others\MediaGalleryController;
 use Modules\Admin\Http\Controllers\Others\NoticeboardCategoryController;
 use Modules\Admin\Http\Controllers\Others\TranslationController;
 use Modules\Admin\Http\Controllers\Others\ClientQueryController;
+use Modules\Admin\Http\Controllers\Others\YoutubeController;
 use Modules\Admin\Http\Controllers\SettingController;
 
 
@@ -116,7 +117,7 @@ Route::middleware('auth:api')->prefix('admin')->group(function () {
         Route::post('/{public_id}/delete', [PageController::class, 'destroy'])->name('admin.delete_page');
     });
 
-    Route::prefix('sliders')->group(function () {
+        Route::prefix('sliders')->group(function () {
         // List
         Route::get('/', [SliderController::class, 'index']);  // Create
         Route::post('/', [SliderController::class, 'store']); // Details
@@ -125,6 +126,14 @@ Route::middleware('auth:api')->prefix('admin')->group(function () {
         Route::post('/{public_id}/status', [SliderController::class, 'updateStatus']);  // Delete
         Route::post('/{public_id}/delete', [SliderController::class, 'destroy' ]);
         Route::post('/toggle-animated-banner', [SliderController::class, 'toggleAnimatedBanner']);
+    });
+
+    // Video / YouTube Section (Edit & List only — no create/delete)
+    Route::prefix('yt-section')->group(function () {
+        Route::get('/', [YoutubeController::class, 'index'])->name('admin.yt_section.index');
+        Route::get('/{public_id}', [YoutubeController::class, 'show'])->name('admin.yt_section.show');
+        Route::post('/{public_id}/update', [YoutubeController::class, 'update'])->name('admin.yt_section.update');
+        Route::post('/{public_id}/status', [YoutubeController::class, 'updateStatus'])->name('admin.yt_section.status');
     });
 
     

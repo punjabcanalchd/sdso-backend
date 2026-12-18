@@ -77,7 +77,7 @@ class SliderService
     /**
      * Update slider.
      */
-    public function updateSliderByPublicId(int $public_id, array $data): Slider
+    public function updateSliderByPublicId(string  $public_id, array $data): Slider
     {              
         $sliderId = (int) $this->decode($public_id);
         $slider = $this->sliderRepository->findById($sliderId);
@@ -87,7 +87,7 @@ class SliderService
         );
     }
 
-     public function updateStatus(string $public_id, bool $status)
+    public function updateStatus(string $public_id, bool $status)
     {   
         $sliderId = (int) $this->decode($public_id);
       

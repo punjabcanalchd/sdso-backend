@@ -102,6 +102,7 @@ class SliderController extends Controller
      * Update slider
      */
     public function update( UpdateSliderRequest $request, string $public_id) {
+       
         $slider = $this->service->updateSliderByPublicId(
             $public_id,
             $request->validated()

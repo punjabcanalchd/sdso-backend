@@ -8,6 +8,7 @@ use Modules\Front\Services\MenuService;
 use Modules\Front\Services\FooterService;
 use Modules\Front\Services\SettingService;
 use Modules\Front\Services\PageService;
+use Modules\Front\Services\YoutubeService;
  
 
 class HomeService
@@ -19,6 +20,7 @@ class HomeService
         private FooterService $footerService,
         private SettingService $settingService,
         private PageService $pageService,
+        private YoutubeService $youtubeService,
     ) {}
 
     public function getHomeData(string $language = 'en'): array
@@ -40,6 +42,7 @@ class HomeService
             'footer'          => $this->footerService->getFooterData($languageId),            
             'importantLinks' => $this->notificationService->getImportantLinkOnHomePage($languageId),
             'aboutUs'        => $this->pageService->getIndexTextPage($languageId),
+            'youtube'        => $this->youtubeService->getActiveVideo($languageId),
             // 'ticker' => $this->notificationService->getTickerItems(10),
             // 'footer' => $this->footerService->getFooterData($languageId),
         ];
